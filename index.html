@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestra Boda - Carolina & Wilson</title>
+    <style>
+        /* --- ESTILOS VISUALES (CSS) --- */
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #e9e9e9;
+            font-family: 'Georgia', serif;
+            display: flex;
+            justify-content: center;
+        }
+        .invitacion {
+            max-width: 450px;
+            background-color: #ffffff;
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
+            position: relative;
+        }
+        img {
+            width: 100%;
+            display: block;
+            margin: 0;
+        }
+
+        /* --- CUADRO DE INVITACIÓN PERSONALIZADA --- */
+        .caja-invitado {
+            text-align: center;
+            background-color: #ffffff;
+            padding: 20px;
+            color: #333333;
+        }
+        .caja-invitado h2 {
+            font-size: 20px;
+            color: #c59b46; /* Dorado */
+            margin: 0 0 5px 0;
+            font-weight: normal;
+            font-style: italic;
+        }
+        .caja-invitado .nombre {
+            font-size: 24px;
+            font-weight: bold;
+            color: #6a8268; /* Verde hojas */
+            margin-bottom: 15px;
+        }
+        .caja-invitado .pases-texto {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #777777;
+        }
+        .caja-invitado .pases-numero {
+            font-size: 26px;
+            font-weight: bold;
+            color: #c59b46;
+            margin-top: 5px;
+        }
+
+        /* --- ESTILOS DE LOS BOTONES --- */
+        .seccion-botones {
+            padding: 10px 20px 25px 20px;
+            text-align: center;
+            background-color: #ffffff;
+        }
+        .btn {
+            display: inline-block;
+            background-color: #c59b46;
+            color: white;
+            text-decoration: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            font-size: 15px;
+            margin: 5px;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        /* --- ESTILOS DEL CONTADOR --- */
+        .contador-contenedor {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            padding: 5px 0 25px 0;
+            background: #ffffff;
+        }
+        .caja-tiempo {
+            text-align: center;
+            color: #c59b46;
+        }
+        .caja-tiempo span {
+            display: block;
+            font-size: 30px;
+            font-weight: bold;
+        }
+        .caja-tiempo p {
+            margin: 0;
+            font-size: 12px;
+            text-transform: uppercase;
+            color: #6a8268;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="invitacion">
+        
+        <img src="1.png" alt="Frase inicial">
+        <img src="2.png" alt="Nos casamos">
+        <img src="3.png" alt="Fecha">
+
+        <div class="caja-invitado">
+            <h2>Invitación para:</h2>
+            <div class="nombre" id="txt-familia">Cargando...</div>
+            <div class="pases-texto">
+                Cupos válidos para: 
+                <div class="pases-numero" id="txt-pases">0</div>
+                persona(s)
+            </div>
+        </div>
+
+        <div class="contador-contenedor">
+            <div class="caja-tiempo"><span id="dias">00</span><p>Días</p></div>
+            <div class="caja-tiempo"><span id="horas">00</span><p>Hrs</p></div>
+            <div class="caja-tiempo"><span id="mins">00</span><p>Min</p></div>
+            <div class="caja-tiempo"><span id="segs">00</span><p>Seg</p></div>
+        </div>
+
+        <img src="4.png" alt="Fotos de los novios">
+        <img src="5.png" alt="Lugares">
+
+        <div class="seccion-botones">
+            <a href="AQUI_LINK_IGLESIA" class="btn" target="_blank">📍 Ir a la Iglesia</a>
+            <a href="AQUI_LINK_RECEPCION" class="btn" target="_blank">📍 Ir a la Recepción</a>
+        </div>
+
+        <img src="6.png" alt="Itinerario">
+        <img src="7.png" alt="Código de vestimenta">
+        <img src="8.png" alt="Regalos">
+        <img src="9.png" alt="Confirmar asistencia">
+
+        <div class="seccion-botones">
+            <a href="#" id="btn-whatsapp" class="btn" target="_blank">✨ Confirmar Asistencia</a>
+        </div>
+
+    </div>
+
+    <script>
+        // --- RECOGER LOS DATOS DEL LINK (URL) ---
+        const urlParams = new URLSearchParams(window.location.search);
+        
+        // Si el link no tiene nombre, por defecto dirá "Familia e Invitados"
+        const nombreInvitado = urlParams.get('familia') || 'Familia e Invitados';
+        // Si el link no tiene pases, por defecto dirá "Pases Personales"
+        const numeroPases = urlParams.get('pases') || 'Personales';
+
+        // Pintar los datos en la pantalla
+        document.getElementById('txt-familia').innerText = nombreInvitado;
+        document.getElementById('txt-pases').innerText = numeroPases;
+
+        // --- CONFIGURAR EL NÚMERO DE WHATSAPP ---
+        // Pon tu número aquí (con el 57 de Colombia adelante, ej: 57315XXXXXXX)
+        const miTelefono = "573000000000"; 
+        
+        // Crear el mensaje personalizado para WhatsApp automáticamente
+        const mensajeWa = `¡Hola! Confirmo mi asistencia a la boda de Carolina y Wilson. Nombre: ${nombreInvitado} - Pases: ${numeroPases}. 🥂`;
+        document.getElementById('btn-whatsapp').href = `https://wa.me/${miTelefono}?text=${encodeURIComponent(mensajeWa)}`;
+
+
+        // --- MOTOR DEL RECONTEO ---
+        const fechaBoda = new Date("Jul 18, 2026 17:00:00").getTime();
+        setInterval(function() {
+            const ahora = new Date().getTime();
+            const distancia = fechaBoda - ahora;
+            document.getElementById("dias").innerHTML = Math.floor(distancia / (1000 * 60 * 60 * 24));
+            document.getElementById("horas").innerHTML = Math.floor((distancia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            document.getElementById("mins").innerHTML = Math.floor((distancia % (1000 * 60 * 60)) / (1000 * 60));
+            document.getElementById("segs").innerHTML = Math.floor((distancia % (1000 * 60)) / 1000);
+        }, 1000);
+    </script>
+
+</body>
+</html>
